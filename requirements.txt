@@ -1,0 +1,43 @@
+# FastAPI 和 ASGI 服务器
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+
+# 数据验证和序列化
+pydantic[email]>=2.10.0
+pydantic-settings>=2.6.0
+
+# HTTP 客户端
+aiohttp>=3.11.0
+httpx>=0.28.0
+requests>=2.32.0
+
+# Redis 客户端
+redis>=5.2.0
+
+# 日志和监控
+structlog>=24.4.0
+prometheus-client>=0.21.0
+
+# 开发和测试工具
+pytest>=8.3.0
+pytest-asyncio>=0.24.0
+pytest-cov>=6.0.0
+hypothesis>=6.122.0
+
+# 代码质量工具
+black>=24.10.0
+isort>=5.13.0
+flake8>=7.1.0
+mypy>=1.13.0
+
+# 环境变量管理
+python-dotenv>=1.0.0
+
+# 时间处理
+python-dateutil>=2.9.0
+
+# JSON 处理
+orjson>=3.10.0
+
+# 类型提示
+typing-extensions>=4.12.0
