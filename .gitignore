@@ -3,3 +3,7 @@ test_py
 .kiro
 .hypothesis
 logs/
+
+.env
+
+learning-docs/

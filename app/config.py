@@ -137,6 +137,13 @@ class ProviderConfig(BaseSettings):
     max_retries: int = 3
     enabled: bool = True  # 是否启用该提供商
     
+    # 在基类中定义一次，所有子类自动继承
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra='ignore'  # 忽略额外的环境变量
+    )
+    
     @field_validator('api_key')
     @classmethod
     def validate_api_key(cls, v):
@@ -167,12 +174,7 @@ class DoubaoConfig(ProviderConfig):
     api_key: str = Field(alias='ARK_API_KEY')
     base_url: str = Field(default="https://ark.cn-beijing.volces.com/api/v3", alias='ARK_BASE_URL')
     model: str = Field(alias='DOUBAO_MODEL')
-    
-    model_config = SettingsConfigDict(
-        env_file=".env",
-        env_file_encoding="utf-8",
-        extra='ignore'  # 忽略额外的环境变量
-    )
+    # model_config 从基类继承，无需重复定义
 
 
 class QwenConfig(ProviderConfig):
@@ -180,12 +182,7 @@ class QwenConfig(ProviderConfig):
     api_key: str = Field(alias='DASHSCOPE_API_KEY')
     base_url: str = Field(default="https://dashscope.aliyuncs.com/compatible-mode/v1", alias='DASHSCOPE_BASE_URL')
     model: str = Field(default="qwen-plus", alias='QWEN_MODEL')
-    
-    model_config = SettingsConfigDict(
-        env_file=".env",
-        env_file_encoding="utf-8",
-        extra='ignore'  # 忽略额外的环境变量
-    )
+    # model_config 从基类继承，无需重复定义
 
 
 class DeepSeekConfig(ProviderConfig):
@@ -193,12 +190,7 @@ class DeepSeekConfig(ProviderConfig):
     api_key: str = Field(alias='DEEPSEEK_API_KEY')
     base_url: str = Field(default="https://api.deepseek.com", alias='DEEPSEEK_BASE_URL')
     model: str = Field(default="deepseek-chat", alias='DEEPSEEK_MODEL')
-    
-    model_config = SettingsConfigDict(
-        env_file=".env",
-        env_file_encoding="utf-8",
-        extra='ignore'  # 忽略额外的环境变量
-    )
+    # model_config 从基类继承，无需重复定义
 
 
 @lru_cache()
